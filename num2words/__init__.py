@@ -104,7 +104,7 @@ def num2words(number, ordinal=False, lang='en', to='cardinal', **kwargs):
         lang = lang[:2]
     if lang not in CONVERTER_CLASSES:
         raise NotImplementedError()
-    converter = CONVERTER_CLASSES[lang]
+    converter = type(CONVERTER_CLASSES[lang])()
 
     if isinstance(number, str):
         number = converter.str_to_number(number)
