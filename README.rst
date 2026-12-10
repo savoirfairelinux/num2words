@@ -95,7 +95,7 @@ Besides the numerical argument, there are two main optional arguments, ``to:`` a
 * ``es_CR`` (Spanish - Costa Rica)
 * ``es_GT`` (Spanish - Guatemala)
 * ``es_VE`` (Spanish - Venezuela)
-* ``eu`` (EURO)
+* ``eu`` (Basque)
 * ``fa`` (Farsi)
 * ``fi`` (Finnish)
 * ``fr`` (French)
