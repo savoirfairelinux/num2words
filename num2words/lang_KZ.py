@@ -129,5 +129,5 @@ class Num2Word_KZ(Num2Word_Base):
         return ' '.join(words)
 
     def to_ordinal(self, number):
-        # TODO: Implement to_ordinal
+        # Tracked feature gap: implement Kazakh ordinal inflections.
         raise NotImplementedError()

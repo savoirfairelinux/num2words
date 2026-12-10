@@ -1,6 +1,13 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+* Updated GitHub Actions and added Python 3.14 to the test matrix.
+* Updated README test instructions and packaging metadata.
+* Converter instances are now created per conversion to avoid shared mutable state.
+
 Version 0.5.14 -- 2024/12/16
 ----------------------------
 

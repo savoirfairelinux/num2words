@@ -86,3 +86,17 @@ class Num2WordBaseTest(TestCase):
     def test_pluralize_not_implemented(self):
         with self.assertRaises(NotImplementedError):
             self.base.pluralize(n=None, forms=None)
+
+    def test_num2words_uses_fresh_converter_instances(self):
+        from num2words import CONVERTER_CLASSES, num2words
+
+        singleton = CONVERTER_CLASSES['en']
+        original_precision = singleton.precision
+        try:
+            singleton.precision = 7
+
+            num2words(1.23, lang='en')
+
+            self.assertEqual(singleton.precision, 7)
+        finally:
+            singleton.precision = original_precision

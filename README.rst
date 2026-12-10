@@ -4,8 +4,8 @@ num2words library - Convert numbers to words in multiple languages
 .. image:: https://img.shields.io/pypi/v/num2words.svg
    :target: https://pypi.python.org/pypi/num2words
 
-.. image:: https://travis-ci.org/savoirfairelinux/num2words.svg?branch=master
-    :target: https://travis-ci.org/savoirfairelinux/num2words
+.. image:: https://github.com/savoirfairelinux/num2words/actions/workflows/ci.yml/badge.svg
+    :target: https://github.com/savoirfairelinux/num2words/actions/workflows/ci.yml
 
 .. image:: https://coveralls.io/repos/github/savoirfairelinux/num2words/badge.svg?branch=master
     :target: https://coveralls.io/github/savoirfairelinux/num2words?branch=master
@@ -31,11 +31,11 @@ Otherwise, you can download the source package and then execute::
 
     python setup.py install
 
-The test suite in this library is new, so it's rather thin, but it can be run with::
+The test suite can be run directly with unittest::
 
-    python setup.py test
+    python -m unittest discover
 
-To run the full CI test suite which includes linting and multiple python environments::
+To run the full CI suite, including linting and all configured Python environments::
 
     pip install tox
     tox
@@ -138,6 +138,19 @@ Besides the numerical argument, there are two main optional arguments, ``to:`` a
 * ``zh_CN`` (Chinese - Simplified / Mainland China)
 * ``zh_TW`` (Chinese - Traditional / Taiwan)
 * ``zh_HK`` (Chinese - Traditional / Hong Kong)
+
+Feature support by language
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cardinal conversion is the baseline and most languages implement it. Some
+regional variants inherit support from their base language. Ordinals,
+ordinal numbers, years, and currencies are not implemented uniformly. In
+particular, the following converters currently raise ``NotImplementedError``
+for one or more conversion types: Amharic, Chechen, Chinese, Czech, Farsi,
+Finnish, Hebrew, Icelandic, Kazakh, Lithuanian, Mongolian, Polish, Slovak,
+Slovenian, Serbian, Swedish, Tajik, Tetum, Thai, Turkish, Welsh, and
+some Chinese and Japanese variants. Use ``to=`` only for a type supported
+by the selected language and raise an issue for missing converter behavior.
 
 You can supply values like ``fr_FR``; if the country doesn't exist but the
 language does, the code will fall back to the base language (i.e. ``fr``). If
