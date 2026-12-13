@@ -404,6 +404,8 @@ class Num2Word_CA(Num2Word_EU):
             text = self.ords[value]
         elif value <= 20:
             text = "%s%s" % (self.ords[value], self.gender_stem)
+        elif value < 100 and value % 10 == 0:
+                text = "%s%s" % (self.ords[value], self.gender_stem)
         elif value <= 30:
             frac = value % 10
             text = "%s%s%s" % (self.ords[20], "-i-", self.ords_3[frac])
