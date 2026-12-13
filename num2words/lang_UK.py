@@ -1042,6 +1042,8 @@ class Num2Word_UK(Num2Word_Base):
 
     def to_ordinal(self, number):
         self.verify_ordinal(number)
+        if number == 0:
+            return "нульовий"
 
         words = []
         fragments = list(splitbyx(str(number), 3))
