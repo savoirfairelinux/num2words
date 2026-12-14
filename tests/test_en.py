@@ -151,6 +151,42 @@ class Num2WordsENTest(TestCase):
             "two thousand won and zero jeon"
         )
 
+        self.assertEqual(
+            num2words('39.45', lang='en', to='currency', separator=' and',
+                      cents=True, currency='SGD'),
+            "thirty-nine dollars and forty-five cents"
+        )
+        self.assertEqual(
+            num2words('1.01', lang='en', to='currency', separator=' and',
+                      cents=True, currency='SGD', adjective=True),
+            "one Singapore dollar and one cent"
+        )
+        self.assertEqual(
+            num2words('12.56', lang='en', to='currency', separator=' and',
+                      cents=True, currency='CHF'),
+            "twelve francs and fifty-six centimes"
+        )
+        self.assertEqual(
+            num2words('1.01', lang='en', to='currency', separator=' and',
+                      cents=True, currency='CHF', adjective=True),
+            "one Swiss franc and one centime"
+        )
+        self.assertEqual(
+            num2words('12.56', lang='en', to='currency', separator=' and',
+                      cents=True, currency='AED'),
+            "twelve dirhams and fifty-six fils"
+        )
+        self.assertEqual(
+            num2words('1.01', lang='en', to='currency', separator=' and',
+                      cents=True, currency='AED', adjective=True),
+            "one UAE dirham and one fils"
+        )
+        self.assertEqual(
+            num2words('12.56', lang='en', to='currency', separator=' and',
+                      cents=True, currency='HKD', adjective=True),
+            "twelve Hong Kong dollars and fifty-six cents"
+        )
+
     def test_to_year(self):
         # issue 141
         # "e2 e2"
