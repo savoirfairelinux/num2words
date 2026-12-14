@@ -179,6 +179,14 @@ class Num2Word_AR(Num2Word_Base):
         if int(hundreds) > 0:
             if tens == 0 and int(hundreds) == 2:
                 ret_val = "{}".format(self.arabicAppendedTwos[0])
+            elif tens == 1 and group_level > 0:
+                hundreds_word = (
+                    self.arabicAppendedTwos[0]
+                    if int(hundreds) == 2
+                    else self.arabicHundreds[int(hundreds)]
+                )
+                scale = self.arabicGroup[int(group_level)]
+                return "{} {} و {}".format(hundreds_word, scale, scale)
             else:
                 ret_val = "{}".format(self.arabicHundreds[int(hundreds)])
                 if ret_val != "" and tens != 0:
@@ -280,28 +288,23 @@ class Num2Word_AR(Num2Word_Base):
                 if group > 0:
                     if ret_val != "":
                         ret_val = "{}و {}".format("", ret_val)
-                    if number_to_process != 2 and number_to_process != 1:
+                    if number_to_process != 2 and number_to_process % 100 != 1:
                         # if group >= len(self.arabicGroup):
                         #     raise OverflowError(self.errmsg_toobig %
                         #                         (self.number, self.MAXVAL)
                         #     )
                         assert group < len(self.arabicGroup)
-                        if number_to_process % 100 != 1:
-                            if 3 <= number_to_process <= 10:
-                                ret_val = "{} {}".format(
-                                    self.arabicPluralGroups[group], ret_val)
-                            else:
-                                if ret_val != "":
-                                    ret_val = "{} {}".format(
-                                        self.arabicAppendedGroup[group],
-                                        ret_val)
-                                else:
-                                    ret_val = "{} {}".format(
-                                        self.arabicGroup[group], ret_val)
-
+                        if 3 <= number_to_process <= 10:
+                            ret_val = "{} {}".format(
+                                self.arabicPluralGroups[group], ret_val)
                         else:
-                            ret_val = "{} {}".format(self.arabicGroup[group],
-                                                     ret_val)
+                            if ret_val != "":
+                                ret_val = "{} {}".format(
+                                    self.arabicAppendedGroup[group],
+                                    ret_val)
+                            else:
+                                ret_val = "{} {}".format(
+                                    self.arabicGroup[group], ret_val)
                 ret_val = "{} {}".format(group_description, ret_val)
             group += 1
         formatted_number = ""

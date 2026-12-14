@@ -121,7 +121,17 @@ class Num2WordsARTest(TestCase):
         self.assertEqual(num2words(700, to='cardinal', lang='ar'),
                          'سبعمائة')
         self.assertEqual(num2words(101010, to='cardinal', lang='ar'),
-                         'مائة و ألف ألف و عشرة')
+                         'مائة ألف و ألف و عشرة')
+        self.assertEqual(num2words(101000, to='cardinal', lang='ar'),
+                         'مائة ألف و ألف')
+        self.assertEqual(num2words(201000, to='cardinal', lang='ar'),
+                         'مئتا ألف و ألف')
+        self.assertEqual(num2words(901000, to='cardinal', lang='ar'),
+                         'تسعمائة ألف و ألف')
+        self.assertEqual(num2words(1101000, to='cardinal', lang='ar'),
+                         'مليون و مائة ألف و ألف')
+        self.assertEqual(num2words(101000000, to='cardinal', lang='ar'),
+                         'مائة مليون و مليون')
 
         self.assertEqual(
             num2words(3431.12, to='cardinal', lang='ar'),
