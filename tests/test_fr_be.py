@@ -25,53 +25,56 @@ TEST_CASES_CARDINAL = (
     (79, 'septante-neuf'),
     (89, 'quatre-vingt-neuf'),
     (95, 'nonante-cinq'),
-    (729, 'sept cents vingt-neuf'),
-    (894, 'huit cents nonante-quatre'),
-    (999, 'neuf cents nonante-neuf'),
-    (7232, 'sept mille deux cents trente-deux'),
-    (8569, 'huit mille cinq cents soixante-neuf'),
-    (9539, 'neuf mille cinq cents trente-neuf'),
-    (1000000, 'un millions'),
-    (1000001, 'un millions un'),
+    (729, 'sept cent vingt-neuf'),
+    (894, 'huit cent nonante-quatre'),
+    (999, 'neuf cent nonante-neuf'),
+    (7232, 'sept mille deux cent trente-deux'),
+    (8569, 'huit mille cinq cent soixante-neuf'),
+    (9539, 'neuf mille cinq cent trente-neuf'),
+    (1000000, 'un million'),
+    (1000001, 'un million un'),
     (4000000, 'quatre millions'),
     (10000000000000, 'dix billions'),
     (100000000000000, 'cent billions'),
-    (1000000000000000000, 'un trillions'),
-    (1000000000000000000000, 'un trilliards'),
+    (1000000000000000000, 'un trillion'),
+    (1000000000000000000000, 'un trilliard'),
     (10000000000000000000000000, 'dix quadrillions')
 )
 
 TEST_CASES_ORDINAL = (
     (1, 'premier'),
+    (3, 'troisième'),
     (8, 'huitième'),
     (12, 'douzième'),
     (14, 'quatorzième'),
     (28, 'vingt-huitième'),
     (100, 'centième'),
+    (200, 'deux centième'),
     (1000, 'millième'),
-    (1000000, 'un millionsième'),
-    (1000000000000000, 'un billiardsième'),
-    (1000000000000000000, 'un trillionsième')  # over 1e18 is not supported
+    (1000000, 'millionième'),
+    (2000000, 'deux millionièmes'),
+    (1000000000000000, 'billiardième'),
+    (1000000000000000000, 'trillionième')  # over 1e18 is not supported
 )
 
 TEST_CASES_TO_CURRENCY_EUR = (
-    (1.00, 'un euro et zéro centimes'),
+    (1.00, 'un euro et zéro centime'),
     (2.01, 'deux euros et un centime'),
     (8.10, 'huit euros et dix centimes'),
     (12.26, 'douze euros et vingt-six centimes'),
     (21.29, 'vingt et un euros et vingt-neuf centimes'),
     (81.25, 'quatre-vingt et un euros et vingt-cinq centimes'),
-    (100.00, 'cent euros et zéro centimes'),
+    (100.00, 'cent euros et zéro centime'),
 )
 
 TEST_CASES_TO_CURRENCY_FRF = (
-    (1.00, 'un franc et zéro centimes'),
+    (1.00, 'un franc et zéro centime'),
     (2.01, 'deux francs et un centime'),
     (8.10, 'huit francs et dix centimes'),
     (12.27, 'douze francs et vingt-sept centimes'),
     (21.29, 'vingt et un francs et vingt-neuf centimes'),
     (81.25, 'quatre-vingt et un francs et vingt-cinq centimes'),
-    (100.00, 'cent francs et zéro centimes'),
+    (100.00, 'cent francs et zéro centime'),
 )
 
 # Lang to execute current test
@@ -97,7 +100,7 @@ class Num2WordsENTest(TestCase):
         self.assertEqual(num2words(81, lang=LANG), "quatre-vingt et un")
         self.assertEqual(num2words(80, lang=LANG), "quatre-vingt")
         self.assertEqual(
-            num2words(880, lang=LANG), "huit cents quatre-vingt")
+            num2words(880, lang=LANG), "huit cent quatre-vingt")
         self.assertEqual(
             num2words(91, ordinal=True, lang=LANG), "nonante et unième"
         )

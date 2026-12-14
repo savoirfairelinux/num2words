@@ -35,10 +35,15 @@ class Num2Word_FR_BE(Num2Word_FR):
         if cnum == 1:
             if nnum < 1000000:
                 return next
-
-        if cnum < 1000 and nnum != 1000 and\
-                ntext[-1] != "s" and not nnum % 100:
-            ntext += "s"
+        else:
+            if (not (cnum - 80) % 100
+                    or (not cnum % 100 and cnum < 1000)) \
+                    and nnum < 1000000 \
+                    and ctext[-1] == "s":
+                ctext = ctext[:-1]
+            if cnum < 1000 and nnum != 1000 and \
+                    ntext[-1] != "s" and not nnum % 100:
+                ntext += "s"
 
         if nnum < cnum < 100:
             if nnum % 10 == 1:
@@ -47,3 +52,29 @@ class Num2Word_FR_BE(Num2Word_FR):
         if nnum > cnum:
             return ("%s %s" % (ctext, ntext), cnum * nnum)
         return ("%s %s" % (ctext, ntext), cnum + nnum)
+
+    def to_ordinal(self, value):
+        self.verify_ordinal(value)
+        if value == 1:
+            return "premier"
+        word = self.to_cardinal(value)
+        for src, repl in self.ords.items():
+            if word.endswith(src):
+                word = word[:-len(src)] + repl
+                break
+        else:
+            if word.startswith("un ") and len(word.split()) == 2:
+                word = word[3:]
+            if word[-1] == "e":
+                word = word[:-1]
+            if word.endswith(("ions", "iards")):
+                word = word[:-1] + "ièmes"
+            elif word.endswith("cents"):
+                word = word[:-1] + "ième"
+            else:
+                word = word + "ième"
+        return word
+
+    def pluralize(self, n, forms):
+        form = 0 if abs(n) < 2 else 1
+        return forms[form]
