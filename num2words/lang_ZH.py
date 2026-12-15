@@ -60,11 +60,13 @@ class Num2Word_ZH(Num2Word_Base):
         self.stuff_zero = stuff_zero
         self.set_str_selection(reading, prefer)
 
-        out = super().to_cardinal(value).replace(" ", "")
+        out = super()._to_cardinal(value, stuff_zero=stuff_zero)
+        out = out.replace(" ", "")
         return self.zh_to_cap(out, reading == "capital")
 
-    def to_cardinal_float(self, value):
-        out = super().to_cardinal_float(value).replace(" ", "")
+    def to_cardinal_float(self, value, stuff_zero=2):
+        out = super()._to_cardinal_float(value, stuff_zero=stuff_zero)
+        out = out.replace(" ", "")
         return self.zh_to_cap(out, self.capital)
 
     def merge(self, lpair, rpair):
