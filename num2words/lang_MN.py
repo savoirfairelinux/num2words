@@ -262,7 +262,7 @@ class Num2Word_MN(Num2Word_Base):
                     adjective=True):
         left, right, is_negative = parse_currency_parts(val)
         if isinstance(val, float) and int(right) == 0:  # Бутархай орон нь 0
-            val = int(left) * 100
+            val = (-left if is_negative else left) * 100
         return super(
             Num2Word_MN, self
         ).to_currency(

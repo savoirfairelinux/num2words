@@ -107,6 +107,16 @@ class Num2WordsMNTest(TestCase):
             "МЭӨ зургаан зуун далан он",
         )
 
+    def test_negative_currency_without_cents(self):
+        self.assertEqual(
+            num2words(-500.0, lang='mn', to='currency'),
+            "хасах таван зуун төгрөг",
+        )
+        self.assertEqual(
+            num2words(-0.999, lang='mn', to='currency'),
+            "хасах нэг төгрөг",
+        )
+
     def test_to_currency(self):
         self.assertEqual(
             num2words(407.52, lang='mn', to="currency", currency="AUD"),
