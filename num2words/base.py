@@ -101,10 +101,13 @@ class Num2Word_Base(object):
         return Decimal(value)
 
     def to_cardinal(self, value):
+        return self._to_cardinal(value)
+
+    def _to_cardinal(self, value, **kwargs):
         try:
             assert int(value) == value
         except (ValueError, TypeError, AssertionError):
-            return self.to_cardinal_float(value)
+            return self.to_cardinal_float(value, **kwargs)
 
         out = ""
         if value < 0:
@@ -137,6 +140,9 @@ class Num2Word_Base(object):
         return pre, post
 
     def to_cardinal_float(self, value):
+        return self._to_cardinal_float(value)
+
+    def _to_cardinal_float(self, value, **kwargs):
         try:
             float(value) == value
         except (ValueError, TypeError, AssertionError, AttributeError):
@@ -147,7 +153,7 @@ class Num2Word_Base(object):
         post = str(post)
         post = '0' * (self.precision - len(post)) + post
 
-        out = [self.to_cardinal(pre)]
+        out = [self.to_cardinal(pre, **kwargs)]
         if value < 0 and pre == 0:
             out = [self.negword.strip()] + out
 

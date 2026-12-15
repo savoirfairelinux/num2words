@@ -119,6 +119,12 @@ class Num2WordsZHTest(TestCase):
         self.assertEqual(n2zh(102003040000000, stuff_zero=2), "一百零二兆零三十億四千萬")
         self.assertEqual(n2zh(102003040000000, stuff_zero=3), "一百二兆三十億四千萬")
 
+    def test_stuff_zero_decimal(self):
+        for value in (1203405.5, "1203405.5"):
+            self.assertEqual(n2zh(value, stuff_zero=1), "一百二十萬零三千四百零五點五")
+            self.assertEqual(n2zh(value, stuff_zero=3), "一百二十萬三千四百五點五")
+            self.assertEqual(n2zh(value), "一百二十萬三千四百零五點五")
+
     def test_cardinal_float(self):
         self.assertEqual(n2zh(0.123456789), "零點一二三四五六七八九")
         # self.assertEqual(n2zh('10.012345678901234567890123456789'),"一十點零一二三四五六七八九零一二三四五六七八九零一二三四五六七八九")
