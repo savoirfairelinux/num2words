@@ -22,6 +22,10 @@ from .base import Num2Word_Base
 
 
 class Num2Word_TR(Num2Word_Base):
+    CURRENCY_FORMS = {
+        'TRY': ((u'lira', u'lira'), (u'kuruş', u'kuruş')),
+    }
+
     def __init__(self):
         self.precision = 2
         self.negword = u"eksi"
@@ -845,12 +849,18 @@ class Num2Word_TR(Num2Word_Base):
             else:
                 found = 1
 
-    def to_currency(self, value):
+    def to_currency(self, value, currency='TRY', cents=True, separator='',
+                    adjective=False):
+        try:
+            cr1, cr2 = self.CURRENCY_FORMS[currency]
+        except KeyError:
+            raise NotImplementedError(
+                'Currency code "%s" not implemented for "%s"' %
+                (currency, self.__class__.__name__))
         if int(value) == 0:
             return u"bedelsiz"
         valueparts = self.to_cardinal(value).split(self.pointword)
         if len(valueparts) == 1:
-            return valueparts[0] + self.CURRENCY_UNIT
+            return valueparts[0] + cr1[0]
         if len(valueparts) == 2:
-            return self.CURRENCY_UNIT.join(valueparts) + \
-                   self.CURRENCY_SUBUNIT
+            return valueparts[0] + cr1[0] + separator + valueparts[1] + cr2[0]

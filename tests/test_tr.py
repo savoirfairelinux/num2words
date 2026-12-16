@@ -200,3 +200,27 @@ class Num2WordsTRTest(TestCase):
                           lang=testlang,
                           to=casedata["to"]),
                 casedata["expected"])
+
+    def test_currency_kwargs(self):
+        self.assertEqual(
+            num2words(1234.50, lang="tr", to="currency", currency="TRY"),
+            u"binikiyüzotuzdörtliraellikuruş",
+        )
+        self.assertEqual(
+            num2words(
+                1234.50,
+                lang="tr",
+                to="currency",
+                currency="TRY",
+                cents=True,
+                separator="",
+                adjective=False,
+            ),
+            u"binikiyüzotuzdörtliraellikuruş",
+        )
+        self.assertEqual(
+            num2words(1.1, lang="tr", to="currency", separator=", "),
+            u"birlira, onkuruş",
+        )
+        with self.assertRaises(NotImplementedError):
+            num2words(1234.50, lang="tr", to="currency", currency="EUR")
