@@ -16,6 +16,8 @@
 
 from __future__ import unicode_literals
 
+from decimal import Decimal
+
 from .lang_EU import Num2Word_EU
 
 # Globals
@@ -74,7 +76,10 @@ class Num2Word_IT(Num2Word_EU):
             prefix = self.to_ordinal(int(float_number))
         else:
             prefix = self.to_cardinal(int(float_number))
-        float_part = str(float_number).split('.')[1]
+        float_part = format(
+            Decimal(str(float_number)), 'f').partition('.')[2]
+        if not float_part:
+            return prefix
         postfix = " ".join(
             # Drops the trailing zero and comma
             [self.to_cardinal(int(c)) for c in float_part]
@@ -110,7 +115,7 @@ class Num2Word_IT(Num2Word_EU):
         return prefix + postfix
 
     def big_number_to_cardinal(self, number):
-        digits = [c for c in str(number)]
+        digits = [c for c in str(int(number))]
         length = len(digits)
         if length >= 66:
             raise NotImplementedError("The given number is too large.")
