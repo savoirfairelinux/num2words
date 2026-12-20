@@ -3036,6 +3036,20 @@ class Num2WordsUKTest(TestCase):
         for test in TEST_CASES_CARDINAL:
             self.assertEqual(num2words(test[0], lang='uk'), test[1])
 
+    def test_to_cardinal_scientific_floats(self):
+        self.assertEqual(
+            num2words(1e-5, lang='uk'),
+            "нуль кома нуль нуль нуль нуль один"
+        )
+        self.assertEqual(
+            num2words(1e-7, lang='uk'),
+            "нуль кома нуль нуль нуль нуль нуль нуль один"
+        )
+        self.assertEqual(
+            num2words(1e21, lang='uk'),
+            "один секстильйон"
+        )
+
     def test_to_cardinal_feminine(self):
         for test in TEST_CASES_CARDINAL_FEMININE:
             word = num2words(test[0], lang='uk', gender='feminine')
