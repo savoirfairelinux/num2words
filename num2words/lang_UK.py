@@ -17,6 +17,8 @@
 
 from __future__ import unicode_literals
 
+from decimal import Decimal
+
 from .base import Num2Word_Base
 from .utils import get_digits, splitbyx
 
@@ -923,7 +925,7 @@ class Num2Word_UK(Num2Word_Base):
         else:
             gender = False
 
-        n = str(number).replace(',', '.')
+        n = format(Decimal(str(number).replace(',', '.')), 'f')
         if '.' in n:
             left, right = n.split('.')
             leading_zero_count = len(right) - len(right.lstrip('0'))
