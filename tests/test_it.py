@@ -79,6 +79,20 @@ class Num2WordsITTest(TestCase):
             num2words(-0.15, lang="it"), "meno zero virgola uno cinque"
         )
 
+    def test_float_to_cardinal_scientific_notation(self):
+        self.assertEqual(
+            num2words(1e-5, lang="it"),
+            "zero virgola zero zero zero zero uno"
+        )
+        self.assertEqual(
+            num2words(1e-7, lang="it"),
+            "zero virgola zero zero zero zero zero zero uno"
+        )
+        self.assertEqual(
+            num2words(1e21, lang="it"),
+            "un triliardo"
+        )
+
     def test_float_to_ordinal(self):
         self.assertEqual(
             num2words(3.1415, lang="it", ordinal=True),
