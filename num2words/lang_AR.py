@@ -33,6 +33,8 @@ CURRENCY_KWD = [("دينار", "ديناران", "دينارات", "دينارا
                 ("فلس", "فلسان", "فلس", "فلس")]
 CURRENCY_TND = [("دينار", "ديناران", "دينارات", "ديناراً"),
                 ("مليماً", "ميلمان", "مليمات", "مليم")]
+CURRENCY_AED = [("درهم", "درهمان", "دراهم", "درهماً"),
+                ("فلس", "فلسان", "فلوس", "فلساً")]
 
 ARABIC_ONES = [
     "", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية",
@@ -160,7 +162,6 @@ class Num2Word_AR(Num2Word_Base):
             if self.isCurrencyPartNameFeminine:
                 return self.arabicFeminineOnes[int(digit)]
             else:
-                # Note: this never happens
                 return self.arabicOnes[int(digit)]
         elif group_level == 0:
             if self.isCurrencyNameFeminine:
@@ -354,7 +355,15 @@ class Num2Word_AR(Num2Word_Base):
         return number
 
     def set_currency_prefer(self, currency):
-        if currency == 'TND':
+        # The subunit is feminine (هللة) unless the currency says otherwise
+        self.isCurrencyPartNameFeminine = True
+        if currency == 'AED':
+            self.currency_unit = CURRENCY_AED[0]
+            self.currency_subunit = CURRENCY_AED[1]
+            self.partPrecision = 2
+            # فلس is masculine: خمسة فلوس، أحد عشر فلساً
+            self.isCurrencyPartNameFeminine = False
+        elif currency == 'TND':
             self.currency_unit = CURRENCY_TND[0]
             self.currency_subunit = CURRENCY_TND[1]
             self.partPrecision = 3
