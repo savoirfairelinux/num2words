@@ -73,6 +73,43 @@ class Num2WordsARTest(TestCase):
             num2words(123.21, to='currency', lang='ar', currency="TND"),
             'مائة و ثلاثة و عشرون ديناراً و مئتان و عشر مليمات')
 
+    def test_currency_aed(self):
+        # UAE dirham; its subunit, the fils, is masculine
+        self.assertEqual(
+            num2words(3, to='currency', lang='ar', currency="AED"),
+            'ثلاثة دراهم')
+        self.assertEqual(
+            num2words(11, to='currency', lang='ar', currency="AED"),
+            'أحد عشر درهماً')
+        self.assertEqual(
+            num2words(100, to='currency', lang='ar', currency="AED"),
+            'مائة درهم')
+        self.assertEqual(
+            num2words(2000, to='currency', lang='ar', currency="AED"),
+            'ألفا درهم')
+        self.assertEqual(
+            num2words(1500.05, to='currency', lang='ar', currency="AED"),
+            'ألف و خمسمائة درهم و خمسة فلوس')
+        self.assertEqual(
+            num2words(25.50, to='currency', lang='ar', currency="AED"),
+            'خمسة و عشرون درهماً و خمسون فلساً')
+        self.assertEqual(
+            num2words(20000.12, to='currency', lang='ar', currency="AED"),
+            'عشرون ألف درهم و اثنا عشر فلساً')
+        self.assertEqual(
+            num2words(10.13, to='currency', lang='ar', currency="AED"),
+            'عشرة دراهم و ثلاثة عشر فلساً')
+        # the feminine subunit of the default currency is unchanged
+        self.assertEqual(
+            num2words(10.13, to='currency', lang='ar'),
+            'عشرة ريالات و ثلاث عشرة هللة')
+        self.assertEqual(
+            num2words(10.05, to='currency', lang='ar', currency="AED"),
+            'عشرة دراهم و خمسة فلوس')
+        self.assertEqual(
+            num2words(10.05, to='currency', lang='ar'),
+            'عشرة ريالات و خمس هللات')
+
     def test_ordinal(self):
 
         self.assertEqual(num2words(1, to='ordinal', lang='ar'), 'اول')
