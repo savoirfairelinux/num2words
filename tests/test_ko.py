@@ -87,6 +87,32 @@ class Num2WordsKOTest(TestCase):
         for num, out in cases:
             self.assertEqual(n2k(num, to="ordinal"), out)
 
+    def test_ordinal_multiples_of_hundred(self):
+        # These used to raise KeyError.
+        cases = [(100, "백 번째"), (200, "이백 번째"), (1000, "천 번째"),
+                 (1100, "천백 번째"), (10000, "만 번째"),
+                 (12300, "만 이천삼백 번째"), (100000, "십만 번째"),
+                 (1000000, "백만 번째")]
+        for num, out in cases:
+            self.assertEqual(n2k(num, to="ordinal"), out)
+
+    def test_ordinal_above_thousand(self):
+        cases = [(1001, "천 한 번째"), (1010, "천 열 번째"),
+                 (2026, "이천 스물여섯 번째"),
+                 (12345, "만 이천삼백 마흔다섯 번째"),
+                 (110000, "십일만 번째")]
+        for num, out in cases:
+            self.assertEqual(n2k(num, to="ordinal"), out)
+
+    def test_ordinal_twenty(self):
+        cases = [(20, "스무 번째"), (21, "스물한 번째"), (120, "백 스무 번째")]
+        for num, out in cases:
+            self.assertEqual(n2k(num, to="ordinal"), out)
+
+    def test_ordinal_never_fails(self):
+        for num in range(1, 10001):
+            self.assertTrue(n2k(num, to="ordinal").endswith(" 번째"))
+
     def test_ordinal_num(self):
         cases = [(1, "1 번째"), (101, "101 번째"), (25, "25 번째")]
         for num, out in cases:
