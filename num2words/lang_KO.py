@@ -95,21 +95,23 @@ class Num2Word_KO(Num2Word_Base):
         self.verify_ordinal(value)
         if value == 1:
             return "첫 번째"
-        outwords = self.to_cardinal(value).split(" ")
-        lastwords = outwords[-1].split("백")
-        if "십" in lastwords[-1]:
-            ten_one = lastwords[-1].split("십")
-            ten_one[0] = self.ords[ten_one[0] + "십"]
-            try:
-                ten_one[1] = self.ords[ten_one[1]]
-                ten_one[0] = ten_one[0].replace("스무", "스물")
-            except KeyError:
-                pass
-            lastwords[-1] = ''.join(ten_one)
+        # Only the last two digits use native Korean numerals; everything
+        # above them (and any multiple of 100) stays Sino-Korean.
+        low = value % 100
+        if low == 0:
+            return self.to_cardinal(value) + " 번째"
+        if low == 20:
+            native = "스무"
         else:
-            lastwords[-1] = self.ords[lastwords[-1]]
-        outwords[-1] = "백 ".join(lastwords)
-        return " ".join(outwords) + " 번째"
+            tens, ones = low // 10 * 10, low % 10
+            native = ""
+            if tens:
+                native += self.ords[self.to_cardinal(tens)]
+            if ones:
+                native += self.ords[self.to_cardinal(ones)]
+        if value == low:
+            return native + " 번째"
+        return "%s %s 번째" % (self.to_cardinal(value - low), native)
 
     def to_ordinal_num(self, value):
         self.verify_ordinal(value)
