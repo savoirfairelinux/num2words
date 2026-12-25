@@ -132,7 +132,8 @@ class Num2Word_FA(object):
         return res
 
     def fractional(self, number, level):
-        if number == 5:
+        # Only 0.5 is a half: 0.05 also has 5 as its digits.
+        if number == 5 and level == 1:
             return "نیم"
         x = self.cardinalPos(number)
         ld3, lm3 = divmod(level, 3)

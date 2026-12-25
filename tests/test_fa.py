@@ -98,6 +98,9 @@ class Num2WordsFATest(TestCase):
         self.assertEqual(num2words(12.59, lang='fa'),
                          "دوازده و پنجاه و نه صدم")
         self.assertEqual(num2words(0.000001, lang='fa'), "یک میلیونیم")
+        self.assertEqual(num2words(0.5, lang='fa'), "نیم")
+        self.assertEqual(num2words(1.05, lang='fa'), "یک و پنج صدم")
+        self.assertEqual(num2words(0.005, lang='fa'), "پنج هزارم")
 
     def test_overflow(self):
         with self.assertRaises(OverflowError):
