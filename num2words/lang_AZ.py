@@ -177,8 +177,8 @@ class Num2Word_AZ(Num2Word_Base):
                     if set(reversed_str[index:index+3]) != {'0'}:
                         words.insert(0, self.POWERS_OF_TEN[index])
                 if digit_int > 0:
-                    # we say "min" not "bir min"
-                    if not (digit_int == 1 and index == 3):
+                    # we say "min" not "bir min", but "iyirmi bir min"
+                    if not (index == 3 and int(num_str[-6:-3]) == 1):
                         words.insert(0, self.DIGITS[digit_int])
             elif remainder_to_3 == 1:
                 if digit_int != 0:
