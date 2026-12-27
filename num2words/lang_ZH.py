@@ -196,8 +196,10 @@ class Num2Word_ZH(Num2Word_Base):
                 if cap_w[0] in out:
                     out = out.replace(cap_w[0], cap_w[1])
             return out
-        elif out.startswith(one + ten):
-            out = out[len(one):]
+        sign = self.select_text(self.negword)
+        start = len(sign) if out.startswith(sign) else 0
+        if out.startswith(one + ten, start):
+            out = out[:start] + out[start + len(one):]
         return out
 
     def setup(self):
