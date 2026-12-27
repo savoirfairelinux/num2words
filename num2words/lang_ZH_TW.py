@@ -60,10 +60,9 @@ class Num2Word_ZH_TW(Num2Word_ZH):
 
         val = self.splitnum(value)
         words, num = self.clean(val)
-        out = self.title(out + words)
+        out = self.title(out + words).replace(" ", "")
 
-        out = self.zh_to_cap(out, reading == "capital")
-        return out.replace(" ", "")
+        return self.zh_to_cap(out, reading == "capital")
 
     # Get reading for pointword
     def to_cardinal_float(self, value, reading=False, prefer=None):

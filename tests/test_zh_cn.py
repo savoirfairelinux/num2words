@@ -27,6 +27,14 @@ def n2zh_cn(*args, **kwargs):
 
 
 class Num2WordsZHTest(TestCase):
+    def test_negative_leading_ten(self):
+        self.assertEqual(n2zh_cn(-10), "负十")
+        self.assertEqual(n2zh_cn(-12.5), "负十二点五")
+        self.assertEqual(n2zh_cn(-100000), "负十万")
+        self.assertEqual(n2zh_cn(-110), "负一百一十")
+        self.assertEqual(n2zh_cn(-12, reading="capital"), "负壹拾贰")
+        self.assertEqual(num2words(-12, lang="zh_TW"), "負十二")
+
     def test_low(self):
         self.assertEqual(n2zh_cn(2), "二")
         self.assertEqual(n2zh_cn(2, reading="capital"), "贰")
