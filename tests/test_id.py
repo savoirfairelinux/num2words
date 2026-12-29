@@ -15,6 +15,7 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
 # MA 02110-1301 USA
 
+from decimal import Decimal
 from unittest import TestCase
 
 from num2words import num2words
@@ -42,6 +43,13 @@ class Num2WordsIDTest(TestCase):
         self.assertEqual(
             num2words(9.076, lang='id'), "sembilan koma nol tujuh enam"
         )
+
+    def test_cardinal_for_scientific_notation(self):
+        self.assertEqual(
+            num2words(0.00001, lang='id'), "nol koma nol nol nol nol satu"
+        )
+        self.assertEqual(num2words(1e16, lang='id'), "sepuluh kuadriliun")
+        self.assertEqual(num2words(Decimal('1E+3'), lang='id'), "seribu")
 
     def test_cardinal_for_negative_number(self):
         self.assertEqual(

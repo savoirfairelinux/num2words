@@ -17,6 +17,8 @@
 
 from __future__ import print_function, unicode_literals
 
+from decimal import Decimal
+
 
 class Num2Word_ID():
     BASE = {0: [],
@@ -48,7 +50,8 @@ class Num2Word_ID():
     MAXVAL = 10 ** 36
 
     def split_by_koma(self, number):
-        return str(number).split('.')
+        # str() may use scientific notation, e.g. 1e-05 or 1e+16
+        return format(Decimal(str(number)), 'f').split('.')
 
     def split_by_3(self, number):
         """
