@@ -111,6 +111,15 @@ class Num2WordsDETest(TestCase):
         self.assertEqual(num2words(4000000000, lang='de'), "vier Milliarden")
         self.assertEqual(num2words(1000000000, lang='de'), "eine Milliarde")
 
+    def test_cardinal_eins_before_tausend(self):
+        self.assertEqual(num2words(21000, lang='de'), "einundzwanzigtausend")
+        self.assertEqual(num2words(101000, lang='de'), "einhunderteintausend")
+        self.assertEqual(num2words(901000, lang='de'), "neunhunderteintausend")
+        self.assertEqual(
+            num2words(1101000, lang='de'),
+            "eine Million einhunderteintausend"
+        )
+
     def test_cardinal_for_decimal_number(self):
         self.assertEqual(
             num2words(3.486, lang='de'), "drei Komma vier acht sechs"

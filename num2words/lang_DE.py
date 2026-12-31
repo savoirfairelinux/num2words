@@ -95,6 +95,8 @@ class Num2Word_DE(Num2Word_EU):
             ctext = "eine"
 
         if nnum > cnum:
+            if nnum == 1000 and ctext.endswith("eins"):
+                ctext = ctext[:-len("eins")] + "ein"
             if nnum >= 10 ** 6:
                 if cnum > 1:
                     if ntext.endswith("e"):
