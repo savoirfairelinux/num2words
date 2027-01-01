@@ -179,6 +179,7 @@ class Num2Word_HI(Num2Word_Base):
         return "%s %s" % (ltext, rtext), lnum + rnum
 
     def to_ordinal(self, value):
+        self.verify_ordinal(value)
         if value in self._irregular_ordinals:
             return self._irregular_ordinals[value]
 
@@ -192,8 +193,9 @@ class Num2Word_HI(Num2Word_Base):
                            str(value)))
 
     def to_ordinal_num(self, value):
+        self.verify_ordinal(value)
         if value in self._irregular_ordinals_nums:
             return self._irregular_ordinals_nums[value]
 
-        return self._convert_to_hindi_numerals(value) \
+        return self._convert_to_hindi_numerals(int(value)) \
             + self._regular_ordinal_suffix
