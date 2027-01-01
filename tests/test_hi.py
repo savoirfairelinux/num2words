@@ -278,6 +278,15 @@ class Num2WordsHITest(TestCase):
                 msg="failing number %s" % number,
             )
 
+    def test_invalid_ordinals(self):
+        for form in ("ordinal", "ordinal_num"):
+            for number in (-1, 2.5):
+                with self.assertRaises(TypeError):
+                    num2words(number, lang="hi", to=form)
+
+    def test_integer_valued_float_ordinal_num(self):
+        self.assertEqual(num2words(5.0, lang="hi", to="ordinal_num"), u"५वाँ")
+
     def test_ordinal_num(self):
         for number, numeric_notation, _ in TEST_CASES_ORDINAL:
             self.assertEqual(
