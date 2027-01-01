@@ -134,10 +134,13 @@ fi convertit în cuvinte (abs(%s) > %s)."
             result = result.replace("iliare", self.GIGA_SUFFIX_I)
         return result
 
+    def _money_verbose(self, number, currency):
+        # Use "una" for amounts without changing the shared cardinal forms.
+        words = self.to_cardinal(number).split()
+        return " ".join("una" if word == "o" else word for word in words)
+
     def to_currency(self, val, currency="RON", cents=False, separator=" și",
                     adjective=False):
-        # romanian currency has a particularity for numeral: one
-        self.gen_numwords[1] = "una"
         result = super(Num2Word_RO, self).to_currency(
             int(round(val*100)),
             currency,
@@ -145,7 +148,6 @@ fi convertit în cuvinte (abs(%s) > %s)."
             separator,
             adjective
         )
-        self.gen_numwords[1] = "o"  # revert numeral
         return result.replace(
             "unu leu", "un leu"
         ).replace(
