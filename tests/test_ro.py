@@ -157,6 +157,14 @@ class Num2WordsROTest(TestCase):
             u'una sută douăzeci și trei milioane patru sute '
             u'cincizeci și șase de mii șapte sute optzeci și nouă de lei')
 
+    def test_failed_currency_does_not_change_cardinals(self):
+        with self.assertRaises(NotImplementedError):
+            num2words(100, lang='ro', to='currency', currency='XYZ')
+
+        self.assertEqual(num2words(1100, lang='ro'), u'o mie o sută')
+        self.assertEqual(num2words(1100, lang='ro', to='currency'),
+                         u'una mie una sută de lei')
+
     def test_to_year(self):
         self.assertEqual(num2words(1989, lang='ro', to='year'),
                          u'o mie nouă sute optzeci și nouă')
